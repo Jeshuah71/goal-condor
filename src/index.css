@@ -119,3 +119,6 @@ form button { background: #d8352a; }
   }
   h1 { font-size: 28px; margin: 8px 0 16px; }
 }
+
+.account { display: grid; gap: 8px; margin-bottom: 20px; text-align: center; }
+.account p { margin: 0; }

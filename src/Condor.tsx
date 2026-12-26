@@ -149,7 +149,7 @@ function Condor({ steps }: CondorProps) {
         <Mountains />
         <svg
         key={steps}               // new key = new drawing, so the hop replays
-        className={stage.move}    // picks the CSS animation
+        className={`bird ${stage.move}`}    // picks the CSS animation
         viewBox="-60 0 360 226"
         role="img"
         aria-label={stage.name}
