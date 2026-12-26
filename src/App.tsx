@@ -174,7 +174,7 @@ function App() {
 
       {!loading && (
         <>
-          {goals.length === 0 && <p>Add your first goal to get your egg.</p>}
+          {goals.length === 0 && <p>Add your first goal, then log a step to hatch your egg.</p>}
           <ul>
             {goals.map((goal) => (
               <li key={goal.id}>
@@ -229,6 +229,7 @@ function App() {
 
         <button>Add goal</button>
       </form>
+    <p><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
     </main>
 
   );
