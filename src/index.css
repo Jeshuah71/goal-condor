@@ -1,0 +1,121 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #17495a;
+  color: #12323f;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 20px;
+}
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+li {
+  display: grid;
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 2px solid #d5eaec;
+}
+
+progress { width: 100%; height: 14px; accent-color: #d8352a; }
+
+button {
+  padding: 12px;
+  border: 0;
+  border-radius: 22px;
+  background: #17495a;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled { background: #cdebd3; color: #14532d; cursor: default; }
+
+form {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 18px;
+  background: #d5eaec;
+  border-radius: 16px;
+}
+
+label { display: grid; gap: 4px; }
+
+input {
+  padding: 12px;
+  border: 2px solid #17495a;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+form button { background: #d8352a; }
+
+.condor { text-align: center; }
+.condor h2 { margin: 12px 0 0; }
+.condor p { margin: 0 0 16px; }
+
+.scene {
+  position: relative;       /* things inside are placed from this box */
+  height: 300px;
+  overflow: hidden;         /* cut anything outside the corners */
+  background: linear-gradient(#8fd8dc, #ffe3b0);
+  border-radius: 16px;
+}
+
+.mountains {
+  position: absolute;       /* fill the whole box */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bird {
+  position: absolute;
+  bottom: 34px;             /* standing on the rock */
+  left: 0;
+  right: 0;
+  margin: 0 auto;           /* centered */
+  width: 100%;
+  max-width: 340px;
+  transform-origin: 50% 95%;
+}
+
+.rock { animation: rock 2.4s ease-in-out infinite; }
+.delete { background: none; color: #a3261d; padding: 6px; }
+
+.hop { animation: hop 0.5s ease-out; }
+.soar { animation: soar 4s ease-in-out infinite; }
+
+@keyframes rock {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  70% { transform: rotate(-5deg); }
+  85% { transform: rotate(5deg); }
+}
+@keyframes hop { 40% { transform: translateY(-20px) scale(1.04); } }
+@keyframes soar { 50% { transform: translateY(-14px); } }
+
+.bird.soar { bottom: 66px; }   /* in the air, above the rock */
+
+@media (prefers-reduced-motion: reduce) {
+  .bird { animation: none; }
+}
+
+/* Phones: use the whole screen */
+@media (max-width: 600px) {
+  main {
+    margin: 0;
+    padding: 16px;
+    min-height: 100vh;
+    border-radius: 0;
+  }
+  h1 { font-size: 28px; margin: 8px 0 16px; }
+}
